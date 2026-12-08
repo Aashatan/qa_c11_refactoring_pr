@@ -19,12 +19,12 @@ class CourierAPIClient:
     return response.json()
 
   def create_courier(self, data):
-     url = f"{self.base_url}/couriers"
-     headers = self._get_auth_header()
-     headers["Content-Type"] = "application/json"
-     response = requests.post(url, headers=headers, json=data)
-     response.raise_for_status()
-     return response.json()
+    url = f"{self.base_url}/couriers"
+    headers = self._get_auth_header()
+    headers["Content-Type"] = "application/json"
+    response = requests.post(url, headers=headers, json=data)
+    response.raise_for_status()
+    return response.json()
 
   def delete_courier(self, courier_id):
     url = f"{self.base_url}/couriers/{courier_id}"

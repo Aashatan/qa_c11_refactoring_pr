@@ -1,11 +1,16 @@
+import os
+
 import pytest
 import requests
 from api_client import CourierAPIClient
 
 @pytest.fixture 
 def client():
-    import os
-    return CourierAPIClient(os.environ["BASE_URL"], os.environ["AUTH_TOKEN"])
+    """Клиент API: адрес и токен берутся из окружения, если заданы."""
+    base_url = os.getenv("API_BASE_URL", "http://127.0.0.1:5001/api")
+    auth_token = os.getenv("AUTH_TOKEN", "test_token_123")
+    return CourierAPIClient(base_url, auth_token)
+
 
 @pytest.fixture
 def new_courier_data():
